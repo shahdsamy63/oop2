@@ -4,10 +4,12 @@ using System.Text;
 
 namespace OOP1
 {
-    internal class InternationalShipment:Shipment
+    internal class InternationalShipment:Shipment,ITrackable, IInsurable
     {
         private string destinationCountry;
         private decimal customsFee;
+        private decimal estimatedCost;
+        private const string status = "has been Delivered";
 
         public InternationalShipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress? destination,string destinationCountry, decimal customFee) : base(trackingCode, description, weight, deliveryFee, destination) {
             DestinationCountry=destinationCountry;
@@ -35,10 +37,8 @@ namespace OOP1
 
         }
 
-        public override decimal EstimatedCost
-        {
-            get { return (base.EstimatedCost + customsFee); }
-        }
+        public override decimal EstimatedCost { get { return DeliveryFee + (Weight * 5) + customsFee; } set { estimatedCost =value; } }
+        public string TrackingStatus { get; set; }
 
         public override void PrintShipment()
         {
@@ -49,8 +49,14 @@ namespace OOP1
         {
 
         }
+        public string GetTrackingStatus()
+        {
+           return($"Shipment {TrackingCode} is {status}.");
+        }
+        public string CalculateInsurance()
+        {
+            return ($"Shipment {TrackingCode} is {EstimatedCost * 0.12m}.");
 
-
-
+        }
     }
 }

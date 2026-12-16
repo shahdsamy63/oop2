@@ -15,7 +15,7 @@ namespace OOP1
         {
             get {
                 if (index >= capacity || index < 0)
-                    return new Shipment("00");
+                    throw new ArgumentException("");
                 return shipments[index]; }
             set
             {
@@ -32,7 +32,8 @@ namespace OOP1
                     if (shipment!=null && shipment.TrackingCode == trackCode)
                         return shipment;
                 }
-                return new Shipment("00");
+                 throw new ArgumentException("");
+                
             }
 
         }
@@ -88,7 +89,23 @@ namespace OOP1
         }
 
         public Driver Driver { get; set; }
+        public void PrintTrackingStatuses()
+        {
 
+            foreach (Shipment shipment in shipments)
+            {
+                if (shipment != null)
+                {
+                    ITrackable t = (ITrackable)shipment;
+                    Console.WriteLine(t.GetTrackingStatus());
+                   
+                  
+
+                }
+            }
+
+        }
+        
 
 
     }
