@@ -5,7 +5,7 @@
         static void Main(string[] args)
         {
 
-            #region Assignment 2 oop
+            #region Assignment 5 oop
 
 
 
@@ -59,51 +59,7 @@
 
             #endregion
 
-            #endregion
-
-
-
-
-            #region Part 02 : Practical
-
-
-
-
-
-            //Console.WriteLine("Tracking Status");
-            //Console.WriteLine("=============================================");
-            //Console.WriteLine(standard.GetTrackingStatus());
-            //Console.WriteLine(express.GetTrackingStatus());
-            //Console.WriteLine(international.GetTrackingStatus());
-
-
-            //Console.WriteLine("=============================================");
-            //Console.WriteLine("Insurance");
-            //Console.WriteLine("=============================================");
-            //Console.WriteLine($"Standard Shipment Insurance {standard.CalculateInsurance()} ");
-            //Console.WriteLine($"Express Shipment Insurance {express.CalculateInsurance()}");
-            //Console.WriteLine($"International Shipment Insurance {international.CalculateInsurance()}");
-            //Console.WriteLine("=============================================");
-
-
-
-            //ITrackable[] trackable= { standard, express, international };
-            //foreach(ITrackable item  in trackable)
-            //{
-            //    Console.WriteLine(item.GetTrackingStatus());
-            //}
-
-
-            //Console.WriteLine("=============================================");
-            //IInsurable[] insurance = { standard, express, international };
-            //foreach (IInsurable item in insurance)
-            //{
-            //    Console.WriteLine(item.CalculateInsurance());
-            //}
-
-
-
-            #endregion
+            #endregion      
 
 
             #region Part 02 : Practical
@@ -194,8 +150,6 @@
             #endregion
 
 
-
-
             #region Partial 
             DeliveryUtilities.PrintSeparator();
             Console.WriteLine("Partial");
@@ -206,6 +160,8 @@
 
 
             #endregion
+
+
 
 
 
