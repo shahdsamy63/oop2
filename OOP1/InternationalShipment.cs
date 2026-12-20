@@ -9,7 +9,7 @@ namespace OOP1
         private string destinationCountry;
         private decimal customsFee;
         private decimal estimatedCost;
-        private const string status = "has been Delivered";
+        private string status = "has been Delivered";
 
         public InternationalShipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress? destination,string destinationCountry, decimal customFee) : base(trackingCode, description, weight, deliveryFee, destination) {
             DestinationCountry=destinationCountry;
@@ -38,8 +38,11 @@ namespace OOP1
         }
 
         public override decimal EstimatedCost { get { return DeliveryFee + (Weight * 5) + customsFee; } set { estimatedCost =value; } }
-        public string TrackingStatus { get; set; }
-
+        public override string TrackingStatus
+        {
+            get { return status; }
+            set { status = value; }
+        }
         public override void PrintShipment()
         {
             Console.WriteLine($"Shipment details >> trackingCode : {TrackingCode},description : {Description},weight : {Weight},deliveryFee : {DeliveryFee},Destination Country : {DestinationCountry},Custom Fee : {CustomsFee},Estimated Cost : {EstimatedCost} ");
@@ -57,6 +60,23 @@ namespace OOP1
         {
             return ($"Shipment {TrackingCode} is {EstimatedCost * 0.12m}.");
 
+        }
+        public override Shipment CopyShipment()
+        {
+            return new InternationalShipment(TrackingCode, Description, Weight, DeliveryFee, Destination,destinationCountry,customsFee);
+        }
+        public override object Clone()
+        {
+            return new InternationalShipment
+            (
+                 TrackingCode,
+                 Description,
+                 Weight,
+                 DeliveryFee,
+                 Destination.DeepCopy(),
+                 destinationCountry,
+                 customsFee
+            );
         }
     }
 }

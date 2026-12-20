@@ -4,24 +4,14 @@ using System.Text;
 
 namespace OOP1
 {
-    public abstract class Shipment
+    public abstract partial class Shipment:ICloneable
     {
-        private string trackingCode;
         private string description;
         private decimal weight;
         private decimal deliveryFee;
+        static public int TotalShipmentsCreated;
         public DeliveryAddress Destination { get; set; }
         public abstract decimal EstimatedCost { get; set; }
-        public string TrackingCode
-        {
-            get { return trackingCode; }
-            private set
-            {
-                if (!string.IsNullOrWhiteSpace(value))
-                    trackingCode = value;
-            }
-        }
-
         public string Description
         {
             get { return description; }
@@ -58,6 +48,12 @@ namespace OOP1
         //    get { return (deliveryFee+(weight*5)); }
         //}
 
+        static Shipment()
+        {
+            TotalShipmentsCreated = 0;
+            Console.WriteLine("Shipment System Initialized");
+
+        }
         public Shipment(string trackingCode)
         {
             if (string.IsNullOrWhiteSpace(trackingCode))
@@ -68,7 +64,7 @@ namespace OOP1
             DeliveryFee = 50;
             Destination = new DeliveryAddress();
 
-
+            ++TotalShipmentsCreated;
         }
 
         public Shipment(string trackingCode, string description, decimal weight, decimal deliveryFee,DeliveryAddress? destination):this(trackingCode)
@@ -78,7 +74,6 @@ namespace OOP1
             Weight = weight;
             DeliveryFee = deliveryFee;
             Destination = destination ?? new DeliveryAddress();
-
         }
 
         public void UpdateDeliveryFee(decimal newFee)
@@ -102,6 +97,27 @@ namespace OOP1
             Weight = shipmentWeight+extraWeight;
         }
 
+        //public Shipment CopyShipment(Shipment shipment)
+        //{
+        //    return (Shipment)shipment.MemberwiseClone();
+        //}
+        public abstract Shipment CopyShipment();
+        public Shipment ShallowCopy()
+        {
+            ++TotalShipmentsCreated;
+            return (Shipment)MemberwiseClone();
+
+        }
+        public Shipment DeepCopy()=>(Shipment)Clone();
+        
+        public abstract object Clone();
+        public static int GetTotalShipmentsCreated() => TotalShipmentsCreated;
+
+        partial void OnTrackingStatusChanged(string newStatus)
+        {
+            Console.WriteLine($"Tracking status changed to: {TrackingStatus}");
+
+        }
 
     }
 }

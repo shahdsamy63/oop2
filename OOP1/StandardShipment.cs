@@ -8,10 +8,14 @@ namespace OOP1
     {
         public StandardShipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress? destination) :base(trackingCode,description,weight, deliveryFee, destination) {}
         private decimal estimatedCost;
-        private const string status = "Out for Delivery";
+        private string status = "Out for Delivery";
 
         public override decimal EstimatedCost { get { return DeliveryFee + (Weight * 5); } set { estimatedCost = value; } }
-        public string TrackingStatus { get; set; }
+        public override string TrackingStatus
+        {
+            get { return status; }
+            set { status = value; }
+        }
 
         public override void PrintShipment()
         {
@@ -26,6 +30,23 @@ namespace OOP1
         public string CalculateInsurance()
         {
             return ($"Shipment {TrackingCode} is {EstimatedCost * 0.05m}.");
+        }
+
+        public override Shipment CopyShipment()
+        {
+            return new StandardShipment(TrackingCode,Description,Weight,DeliveryFee,Destination); 
+        }
+
+        public override object Clone()
+        {
+            return new StandardShipment
+            (
+                 TrackingCode,
+                 Description,
+                 Weight,
+                 DeliveryFee,
+                 Destination.DeepCopy()
+            );
         }
     }
 }

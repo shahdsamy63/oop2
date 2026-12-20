@@ -8,7 +8,7 @@ namespace OOP1
     {
         private decimal extraFee;
         private decimal estimatedCost;
-        private const string status ="ready" ;
+        private string status ="ready" ;
         public ExpressShipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress? destination,decimal extraFee) : base(trackingCode, description, weight, deliveryFee, destination) {
             ExtraFee =extraFee;
         }
@@ -21,8 +21,11 @@ namespace OOP1
             }
         }
         public override decimal EstimatedCost { get { return DeliveryFee + (Weight * 5) + extraFee; } set { estimatedCost = value; } }
-        public string TrackingStatus { get; set; }
-
+        public override string TrackingStatus
+        {
+            get { return status; }
+            set { status = value; }
+        }
         public override void PrintShipment()
         {
             Console.WriteLine($"Shipment details >> trackingCode : {TrackingCode},description : {Description},weight : {Weight},deliveryFee : {DeliveryFee},Extra Fee : {ExtraFee},Estimated Cost : {EstimatedCost} ");
@@ -36,5 +39,22 @@ namespace OOP1
         {
             return ($"Shipment {TrackingCode} is {EstimatedCost * 0.08m}.");
         }
+        public override Shipment CopyShipment()
+        {
+            return new ExpressShipment(TrackingCode, Description, Weight, DeliveryFee, Destination, extraFee);
+        }
+        public override object Clone()
+        {
+            return new ExpressShipment
+            (
+                 TrackingCode,
+                 Description,
+                 Weight,
+                 DeliveryFee,
+                 Destination.DeepCopy(),
+                 extraFee
+            );
+        }
+
     }
 }

@@ -4,11 +4,17 @@ using System.Text;
 
 namespace OOP1
 {
-    public struct DeliveryAddress
+    public class DeliveryAddress
     {
-        private string City;
-        private string Street;
-        private int BuildingNumber;
+        public string City { get; set; }
+        public string Street { get; set; }
+        public int BuildingNumber { get; set; }
+        public DeliveryAddress()
+        {
+            City = "city1";
+            Street = "street2";
+            BuildingNumber = 5;
+        }
 
         public DeliveryAddress(string city, string street,int buildingNumber)
         {
@@ -24,7 +30,12 @@ namespace OOP1
         {
             BuildingNumber = buildingNumber;
         }
-       
+        public DeliveryAddress DeepCopy()
+        {
+            return new DeliveryAddress(City, Street, BuildingNumber);
+
+        }
+
 
     }
 }
